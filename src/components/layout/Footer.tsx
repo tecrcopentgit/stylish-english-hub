@@ -392,11 +392,7 @@ export default function Footer() {
 
         {/* ================= BOTTOM LINE ================= */}
         <div className="flex flex-col items-center justify-center gap-2 border-t border-white/[0.06] py-5 text-center">
-          <p className="flex items-center gap-1.5 text-xs text-slate-500">
-            Made for learners
-            <Heart size={12} className="fill-purple-400 text-purple-400" />
-            Built for confidence
-          </p>
+          
 
           <p className="text-[10px] tracking-wider text-slate-600">
             STYLISH ENGLISH ACADEMY
