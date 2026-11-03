@@ -1,208 +1,421 @@
+
 'use client';
+
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { useLanguage } from '@/contexts/LanguageContext';
-import LanguageSwitch, { LanguageSwitchLight } from '@/components/ui/LanguageSwitch';
-import { academyData } from '@/data/academyData';
 import Image from 'next/image';
+
+import { motion, AnimatePresence } from 'framer-motion';
+
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Menu,
+  X,
+  GraduationCap,
+} from 'lucide-react';
+
+import { useLanguage } from '@/contexts/LanguageContext';
+import LanguageSwitch, {
+  LanguageSwitchLight,
+} from '@/components/ui/LanguageSwitch';
+
+import { academyData } from '@/data/academyData';
+
 import stylish_english_academy_logo from '../../assets/stylish_english_hub.jpeg';
 
 export default function Navbar() {
   const { t } = useLanguage();
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [ activeSection , setActiveSection ] = useState("#home")
-
-  
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const [activeSection, setActiveSection] = useState('#home');
 
   const navLinks = [
     { href: '#home', label: t.nav.home },
     { href: '#about', label: t.nav.about },
     { href: '#programs', label: t.nav.programs },
-    { href: '#learning-structure', label: t.nav.learningStructure },
+    {
+      href: '#learning-structure',
+      label: t.nav.learningStructure,
+    },
     { href: '#leadership', label: t.nav.leadership },
     { href: '#teachers', label: t.nav.teachers },
     { href: '#gallery', label: t.nav.gallery },
     { href: '#contact', label: t.nav.contact },
   ];
 
-  // FIXED: Updated types to handle both normal clicks and select dropdown changes
-  const scrollToSection = (
-    e: React.MouseEvent<HTMLAnchorElement> | React.ChangeEvent<HTMLSelectElement>,
-    href: string
-  ) => {
-    e.preventDefault();
+  // ================= SCROLL EFFECT =================
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 30);
+
+      const scrollPosition = window.scrollY + 150;
+
+      let currentSection = '#home';
+
+      navLinks.forEach((link) => {
+        const section = document.querySelector(link.href);
+
+        if (section) {
+          const sectionTop =
+            section.getBoundingClientRect().top + window.scrollY;
+
+          if (scrollPosition >= sectionTop) {
+            currentSection = link.href;
+          }
+        }
+      });
+
+      setActiveSection(currentSection);
+    };
+
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  // ================= NAVIGATION =================
+
+  const scrollToSection = (href: string) => {
     setActiveSection(href);
     setIsMobileMenuOpen(false);
+
     const element = document.querySelector(href);
+
     if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - offset; // FIXED: window.pageYOffset is deprecated, use window.scrollY
+      const offset = 85;
+
+      const elementPosition =
+        element.getBoundingClientRect().top + window.scrollY;
+
       window.scrollTo({
-        top: offsetPosition,
+        top: elementPosition - offset,
         behavior: 'smooth',
       });
     }
   };
 
-  
+  const handleNavigation = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    e.preventDefault();
+    scrollToSection(href);
+  };
+
+  // ================= NAVBAR =================
 
   return (
     <>
       <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? ' bg-gradient-to-tr from-purple-900  to-black shadow-lg' : 'bg-transperant '
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{
+          duration: 0.7,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          isScrolled
+            ? 'border-b border-white/[0.08] bg-[#09091B]/85 shadow-2xl shadow-black/20 backdrop-blur-2xl'
+            : 'border-b border-transparent bg-transparent'
         }`}
       >
-        <nav className="container mx-auto px-4 lg:px-8">
-          <div className="group flex items-center justify-between h-20">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-3">
-              <div
-                className={`flex items-center  border-2 border-blue-400 *:justify-center rounded-full shadow-xl shadow-blue-400  group-hover:rotate-5 p-1 ${
-                  isScrolled ? 'bg-primary' : 'bg-blue-400 '
-                }`}
+        <nav
+          className="container mx-auto px-4 sm:px-6 lg:px-8"
+          aria-label="Main navigation"
+        >
+          <div className="flex h-[76px] items-center justify-between gap-4 lg:h-[84px]">
+            {/* ================= LOGO ================= */}
+
+            <Link
+              href="/"
+              className="group flex shrink-0 items-center gap-3"
+              aria-label="Stylish English Knowledge Hub home"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <motion.div
+                whileHover={{ rotate: 5, scale: 1.05 }}
+                transition={{ duration: 0.3 }}
+                className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/30 bg-gradient-to-br from-cyan-400/20 to-purple-500/20 p-1 shadow-lg shadow-cyan-500/10 sm:h-14 sm:w-14"
               >
                 <Image
                   src={stylish_english_academy_logo}
-                  className="rounded-full h-10 w-10  object-cover "
-                  alt="Academy Logo" // Added alt tag for accessibility
+                  alt="Stylish English Knowledge Hub"
+                  fill
+                  sizes="56px"
+                  className="rounded-xl object-cover p-1"
+                  priority
                 />
-              </div>
+
+                <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#09091B] bg-cyan-400">
+                  <GraduationCap className="h-3 w-3 text-[#09091B]" />
+                </div>
+              </motion.div>
+
               <div className="hidden sm:block">
-                <p
-                  className={`font-bold text-lg leading-tight group-hover:scale-105 ${
-                   'text-white'
-                  }`}
-                >
+                <p className="text-sm font-extrabold leading-tight tracking-wide text-white transition-colors group-hover:text-cyan-300 lg:text-base">
                   {academyData.name}
+                </p>
+
+                <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.25em] text-gray-400">
+                  Learn · Speak · Achieve
                 </p>
               </div>
             </Link>
 
-           <select
-  // 1. Bind value to your active section state
-  value={activeSection} 
-  onChange={(e) => {
-    const href = e.target.value;
-    if (href) {
-      scrollToSection(e, href);
-      // 2. REMOVED: e.target.value = ""; (Let state handle the value)
-    }
-  }}
-  className={`hidden  sm:flex font-medium text-sm transition-colors rounded-md border p-2 bg-transparent focus:outline-none focus:ring-2  ${
-    'text-shite bg-gray-900/50 border-white/20'
-  }`}
->
-  {/* 3. REMOVED: Static "Navigate to..." placeholder option */}
-  
-  {navLinks.map((link) => (
-    <option
-      key={link.href}
-      value={link.href}
-      className={`rounded-xl  bg-violet-400 font-bold    ${
-        isScrolled ? 'text-white' : 'text-black'
-      }`}
-    >
-      {link.label}
-    </option>
-  ))}
-</select>
+            {/* ================= DESKTOP NAVIGATION ================= */}
 
+            <div className="hidden items-center gap-1 lg:flex xl:gap-2">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href;
 
-            {/* Right Section */}
-            <div className="flex items-center gap-4">
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) =>
+                      handleNavigation(e, link.href)
+                    }
+                    className={`group relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[12px] font-medium transition-all duration-300 xl:px-3 xl:text-[13px] ${
+                      isActive
+                        ? 'text-cyan-300'
+                        : 'text-gray-300 hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+
+                    {/* Active indicator */}
+
+                    <span
+                      className={`absolute bottom-0 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 ${
+                        isActive
+                          ? 'w-5/6 opacity-100'
+                          : 'w-0 opacity-0 group-hover:w-5/6 group-hover:opacity-100'
+                      }`}
+                    />
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* ================= RIGHT SECTION ================= */}
+
+            <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+              {/* Language */}
+
               <div className="hidden md:block">
-                {isScrolled ? <LanguageSwitchLight /> : <LanguageSwitch />}
+                {isScrolled ? (
+                  <LanguageSwitchLight />
+                ) : (
+                  <LanguageSwitch />
+                )}
               </div>
-             <a 
-  href="#enquiry" 
-  onClick={(e) => scrollToSection(e, '#enquiry')} 
-  className={`hidden sm:inline-flex items-center px-5 py-2.5 rounded-lg transition-all ${
-    isScrolled 
-      ? 'bg-blue-800 text-white hover:text-cyan-100 hover:bg-blue-700' 
-      : 'bg-white text-blue-800 hover:bg-gray-100'
-  }`}
-> 
-  {t.nav.enquireNow} 
-</a>
 
+              {/* Enquire button */}
 
-              {/* Mobile Menu Button */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`lg:hidden p-2 rounded-lg transition-colors ${
-                  isScrolled
-                    ? 'text-gray-100 hover:bg-violet-800'
-                    : 'text-white hover:bg-rose-600'
-                }`}
-                aria-label="Toggle menu"
+              <a
+                href="#enquiry"
+                onClick={(e) =>
+                  handleNavigation(e, '#enquiry')
+                }
+                className="group hidden items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2.5 text-xs font-bold text-[#08091A] shadow-lg shadow-cyan-500/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cyan-400/30 sm:inline-flex lg:px-5 lg:text-sm"
               >
-                {isMobileMenuOpen ? <X size={24}  /> : <Menu size={24} />}
+                {t.nav.enquireNow}
+
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+
+              {/* Mobile menu button */}
+
+              <button
+                type="button"
+                onClick={() =>
+                  setIsMobileMenuOpen(!isMobileMenuOpen)
+                }
+                aria-label={
+                  isMobileMenuOpen
+                    ? 'Close navigation menu'
+                    : 'Open navigation menu'
+                }
+                aria-expanded={isMobileMenuOpen}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-white transition-all duration-300 hover:border-cyan-400/30 hover:bg-white/[0.1] lg:hidden"
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {isMobileMenuOpen ? (
+                    <motion.div
+                      key="close"
+                      initial={{ rotate: -90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: 90, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <X size={22} />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="menu"
+                      initial={{ rotate: 90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: -90, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <Menu size={22} />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </button>
             </div>
           </div>
         </nav>
       </motion.header>
 
-      {/* Mobile Menu */}
+      {/* ================= MOBILE MENU ================= */}
+
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-20 z-40 bg-gradient-to-tl from-black to-purple-900 shadow-xl lg:hidden"
-          >
-            <div className="container mx-auto px-4 py-6">
-              <div className="flex flex-col gap-2">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => scrollToSection(e, link.href)}
-                    className="py-3 px-4 text-gray-100 font-medium hover:bg-rose-900 rounded-lg transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <hr className="my-2" />
-                <div className="flex items-center justify-between px-4 py-2">
-                  <span className="text-gray-100">Language</span>
-                  <LanguageSwitchLight />
+          <>
+            {/* Background overlay */}
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+            />
+
+            {/* Mobile drawer */}
+
+            <motion.div
+              initial={{
+                opacity: 0,
+                y: -15,
+                scale: 0.98,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                y: -15,
+                scale: 0.98,
+              }}
+              transition={{
+                duration: 0.3,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="fixed inset-x-3 top-[84px] z-50 max-h-[calc(100dvh-100px)] overflow-y-auto rounded-2xl border border-white/10 bg-[#101024]/95 p-4 shadow-2xl shadow-black/50 backdrop-blur-2xl lg:hidden sm:inset-x-6"
+            >
+              {/* Drawer header */}
+
+              <div className="mb-4 flex items-center justify-between border-b border-white/[0.08] px-2 pb-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+                    Navigation
+                  </p>
+
+                  <p className="mt-1 text-xs text-gray-500">
+                    Explore our academy
+                  </p>
                 </div>
-                <a
-                  href="#enquiry"
-                  onClick={(e) => scrollToSection(e, '#enquiry')}
-                  className="mt-2 py-3 px-4 bg-violet-700 text- text-center font-medium rounded-lg hover:bg-blue-100 transition-colors"
-                >
-                  {t.nav.enquireNow}
-                </a>
-                <Link
-                  href="/staff-login"
-                  className="py-3 px-4 text-gray-500 text-center text-sm hover:text-primary transition-colors"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {t.nav.staffLogin}
-                </Link>
+
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/10">
+                  <GraduationCap className="h-5 w-5 text-cyan-300" />
+                </div>
               </div>
-            </div>
-          </motion.div>
+
+              {/* Navigation links */}
+
+              <div className="flex flex-col gap-1">
+                {navLinks.map((link, index) => {
+                  const isActive =
+                    activeSection === link.href;
+
+                  return (
+                    <motion.a
+                      key={link.href}
+                      href={link.href}
+                      initial={{
+                        opacity: 0,
+                        x: -12,
+                      }}
+                      animate={{
+                        opacity: 1,
+                        x: 0,
+                      }}
+                      transition={{
+                        delay: index * 0.04,
+                        duration: 0.25,
+                      }}
+                      onClick={(e) =>
+                        handleNavigation(e, link.href)
+                      }
+                      className={`group flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-300 ${
+                        isActive
+                          ? 'border border-cyan-400/10 bg-cyan-400/[0.08] text-cyan-300'
+                          : 'border border-transparent text-gray-300 hover:bg-white/[0.05] hover:text-white'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+
+                      <ChevronDown
+                        className={`h-4 w-4 -rotate-90 transition-all duration-300 ${
+                          isActive
+                            ? 'translate-x-0 text-cyan-300'
+                            : '-translate-x-1 text-gray-600 group-hover:translate-x-0 group-hover:text-white'
+                        }`}
+                      />
+                    </motion.a>
+                  );
+                })}
+              </div>
+
+              {/* Language */}
+
+              <div className="mt-4 flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+                <span className="text-sm font-medium text-gray-300">
+                  Language
+                </span>
+
+                <LanguageSwitchLight />
+              </div>
+
+              {/* Enquire CTA */}
+
+              <a
+                href="#enquiry"
+                onClick={(e) =>
+                  handleNavigation(e, '#enquiry')
+                }
+                className="group mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3.5 text-sm font-bold text-[#08091A] shadow-lg shadow-cyan-500/10 transition-all duration-300 hover:shadow-cyan-400/30"
+              >
+                {t.nav.enquireNow}
+
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </a>
+
+              {/* Staff login */}
+
+              <Link
+                href="/staff-login"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="mt-3 flex items-center justify-center rounded-xl px-4 py-3 text-xs font-medium text-gray-500 transition-colors hover:bg-white/[0.04] hover:text-white"
+              >
+                {t.nav.staffLogin}
+              </Link>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

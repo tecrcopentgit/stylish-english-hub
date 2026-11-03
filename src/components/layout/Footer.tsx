@@ -1,12 +1,37 @@
+
 'use client';
 
 import Link from 'next/link';
-import { GraduationCap, Phone, MessageCircle, Mail, MapPin, Clock } from 'lucide-react';
+import Image from 'next/image';
+import {
+  GraduationCap,
+  Phone,
+  MessageCircle,
+  Mail,
+  MapPin,
+  Clock,
+  Camera,
+  ArrowUpRight,
+  Sparkles,
+  BookOpen,
+  Heart,
+} from 'lucide-react';
+import { motion } from 'framer-motion';
+
 import { useLanguage } from '@/contexts/LanguageContext';
 import { academyData } from '@/data/academyData';
-import Image from 'next/image';
+
 import logo from '../../assets/stylish_english_hub.jpeg';
-import genz_uv_f_l from '../../assets/logo/genuv-footer-logo.png'
+import genz_uv_f_l from '../../assets/logo/genuv-footer-logo.png';
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: 'easeOut' as const },
+  },
+};
 
 export default function Footer() {
   const { language, t } = useLanguage();
@@ -25,161 +50,360 @@ export default function Footer() {
   }));
 
   return (
-    <footer className="bg-gradient-to-t from-secondary to-purple-600 text-white p-10">
-      <div className="container mx-auto px-4 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 items-center justify-between">
-          {/* Academy Info */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="rounded-full   flex items-center justify-center">
-                <Image src={ logo } className=' h-14 w-14  md:w-14  border border-purple-600 rounded  shadow-purple-900 shadow-xl shadow-purple-400' alt=''/>
+    <footer className="relative isolate overflow-hidden bg-[#080d1b] text-white">
+
+      {/* ================= BACKGROUND EFFECTS ================= */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-purple-600/15 blur-[130px]" />
+        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-indigo-600/15 blur-[130px]" />
+        <div className="absolute left-1/2 top-1/3 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-500/[0.07] blur-[120px]" />
+
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.035)_1px,transparent_0)] bg-[size:34px_34px] opacity-40" />
+      </div>
+
+      {/* ================= TOP CTA ================= */}
+      <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          className="relative overflow-hidden rounded-3xl border border-purple-400/20 bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-violet-500/10 p-7 text-center sm:p-10"
+        >
+          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-purple-500/15 blur-[90px]" />
+          <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-indigo-500/15 blur-[90px]" />
+
+          <div className="relative">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-purple-400/20 bg-purple-500/10 text-purple-300">
+              <GraduationCap size={30} />
+            </div>
+
+            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
+              Stylish English Academy
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+              {language === 'en'
+                ? 'Build your confidence, improve your communication, and take your English skills to the next level.'
+                : 'உங்கள் தன்னம்பிக்கையை வளர்த்து, தொடர்புத் திறனை மேம்படுத்தி, ஆங்கில அறிவை அடுத்த நிலைக்கு எடுத்துச் செல்லுங்கள்.'}
+            </p>
+
+            <a
+              href={academyData.contact.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-purple-900/30 transition duration-300 hover:-translate-y-1 hover:shadow-purple-500/30"
+            >
+              <MessageCircle size={17} />
+              {language === 'en' ? 'Connect With Us' : 'எங்களை தொடர்பு கொள்ளுங்கள்'}
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </motion.div>
+
+        {/* ================= MAIN FOOTER CONTENT ================= */}
+        <div className="grid grid-cols-1 gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+
+          {/* ================= ACADEMY INFO ================= */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <div className="mb-6 flex items-center gap-3">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-purple-400/30 bg-white/10 p-1 shadow-lg shadow-purple-900/20">
+                <Image
+                  src={logo}
+                  alt="Stylish English Academy logo"
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                />
               </div>
-              <div>
-                <p className="font-bold text-lg">{academyData.name}</p>
-                <p className="text-sm text-gray-400">{academyData.tagline[language]}</p>
+
+              <div className="min-w-0">
+                <h3 className="text-base font-extrabold leading-tight text-white sm:text-lg">
+                  {academyData.name}
+                </h3>
+                <p className="mt-1 text-xs leading-5 text-purple-300">
+                  {academyData.tagline[language]}
+                </p>
               </div>
             </div>
-            <p className="text-gray-300 text-sm leading-relaxed mb-4">
+
+            <p className="text-sm leading-7 text-slate-400">
               {language === 'en'
                 ? 'Empowering students through academic excellence, English fluency, communication skills, and confidence-building activities.'
                 : 'பாட முன்னேற்றம், ஆங்கிலப் பேச்சுத் திறன், தொடர்புத் திறன் மற்றும் தன்னம்பிக்கை வளர்க்கும் செயல்பாடுகள் மூலம் மாணவர்களை மேம்படுத்துகிறோம்.'}
             </p>
-          </div>
 
-          {/* Quick Links */}
-          <div>
-            
-            <h4 className="font-semibold text-lg mb-4 text-cyan-400">{t.footer.quickLinks}</h4>
-           
-            <ul className="space-y-2">
+            <div className="mt-6 flex items-center gap-2 text-xs font-medium text-slate-500">
+              <Sparkles size={14} className="text-purple-400" />
+              Learn. Communicate. Grow.
+            </div>
+          </motion.div>
+
+          {/* ================= QUICK LINKS ================= */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{ delay: 0.1 }}
+          >
+            <div className="mb-6 flex items-center gap-2">
+              <div className="h-7 w-1 rounded-full bg-gradient-to-b from-purple-400 to-indigo-500" />
+              <h4 className="text-base font-bold text-white">
+                {t.footer.quickLinks}
+              </h4>
+            </div>
+
+            <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors text-sm"
+                    className="group flex w-fit items-center gap-2 text-sm text-slate-400 transition duration-300 hover:translate-x-1 hover:text-purple-300"
                   >
+                    <span className="h-1 w-1 rounded-full bg-purple-500/50 transition group-hover:bg-purple-300" />
                     {link.label}
+                    <ArrowUpRight
+                      size={12}
+                      className="opacity-0 transition group-hover:opacity-100"
+                    />
                   </a>
                 </li>
               ))}
-              <li>
+
+              <li className="pt-2">
                 <Link
                   href="/staff-login"
-                  className="text-gray-400 hover:text-white transition-colors text-sm"
+                  className="group flex w-fit items-center gap-2 rounded-lg border border-purple-400/15 bg-purple-500/[0.07] px-3 py-2 text-sm text-purple-300 transition hover:border-purple-400/30 hover:bg-purple-500/15 hover:text-white"
                 >
+                  <GraduationCap size={15} />
                   {t.nav.staffLogin}
+                  <ArrowUpRight size={12} />
                 </Link>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Programs */}
-          <div>
-            <h4 className="font-semibold text-lg mb-4 text-cyan-400">{t.footer.ourPrograms}</h4>
-            <ul className="space-y-2">
+          {/* ================= PROGRAMS ================= */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{ delay: 0.2 }}
+          >
+            <div className="mb-6 flex items-center gap-2">
+              <div className="h-7 w-1 rounded-full bg-gradient-to-b from-purple-400 to-indigo-500" />
+              <h4 className="text-base font-bold text-white">
+                {t.footer.ourPrograms}
+              </h4>
+            </div>
+
+            <ul className="space-y-3">
               {programs.map((program, index) => (
-                <li key={index}>
-                  <span className="text-gray-300 text-sm">{program.label}</span>
+                <li
+                  key={index}
+                  className="flex items-start gap-2 text-sm text-slate-400 transition duration-300 hover:translate-x-1 hover:text-purple-300"
+                >
+                  <BookOpen
+                    size={14}
+                    className="mt-0.5 shrink-0 text-purple-400/70"
+                  />
+                  <span>{program.label}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          {/* Contact Info */}
-          <div className='text-cyan-400'>
-            <h4 className="font-semibold text-lg mb-4 ">{t.footer.contactInfo}</h4>
-            <ul className="space-y-3">
+          {/* ================= CONTACT INFO ================= */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{ delay: 0.3 }}
+          >
+            <div className="mb-6 flex items-center gap-2">
+              <div className="h-7 w-1 rounded-full bg-gradient-to-b from-purple-400 to-indigo-500" />
+              <h4 className="text-base font-bold text-white">
+                {t.footer.contactInfo}
+              </h4>
+            </div>
+
+            <ul className="space-y-4">
+
+              {/* Address */}
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
-                <span className="text-gray-900 text-sm">
-                  {academyData.address.venue}
-                  <br />
-                  {academyData.address.location[language]}
-                </span>
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-400/15 bg-purple-500/10 text-purple-300">
+                  <MapPin size={17} />
+                </div>
+                <div className="min-w-0 pt-1">
+                  <p className="text-sm leading-6 text-slate-300">
+                    {academyData.address.venue}
+                    <br />
+                    {academyData.address.location[language]}
+                  </p>
+                </div>
               </li>
+
+              {/* Phone */}
               <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5  flex-shrink-0" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-500/10 text-indigo-300">
+                  <Phone size={16} />
+                </div>
                 <a
                   href={academyData.contact.phoneLink}
-                  className="text-gray-300 hover:text-white transition-colors text-sm"
+                  className="break-all text-sm text-slate-400 transition hover:text-white"
                 >
                   {academyData.contact.phone}
                 </a>
               </li>
+
+              {/* WhatsApp */}
               <li className="flex items-center gap-3">
-                <MessageCircle className="w-5 h-5  flex-shrink-0" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-green-400/15 bg-green-500/10 text-green-400">
+                  <MessageCircle size={16} />
+                </div>
                 <a
                   href={academyData.contact.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-300 hover:text-white transition-colors text-sm"
+                  className="break-all text-sm text-slate-400 transition hover:text-green-300"
                 >
                   {academyData.contact.whatsapp}
                 </a>
               </li>
+
+              {/* Email */}
               <li className="flex items-center gap-3">
-                <Mail className="w-5 h-5  flex-shrink-0" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-400/15 bg-blue-500/10 text-blue-300">
+                  <Mail size={16} />
+                </div>
                 <a
                   href={academyData.contact.emailLink}
-                  className="text-gray-300 hover:text-white transition-colors text-sm break-all"
+                  className="break-all text-sm text-slate-400 transition hover:text-blue-300"
                 >
                   {academyData.contact.email}
                 </a>
               </li>
+
+              {/* Instagram */}
               <li className="flex items-center gap-3">
-                <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fillRule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clipRule="evenodd" />
-                </svg>
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-pink-400/15 bg-pink-500/10 text-pink-300">
+                  <Camera size={16} />
+                </div>
                 <a
                   href={academyData.contact.instagramLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-300 hover:text-white transition-colors text-sm"
+                  className="break-all text-sm text-slate-400 transition hover:text-pink-300"
                 >
                   {academyData.contact.instagram}
                 </a>
               </li>
-              <li className="flex items-start gap-3 mt-4 pt-4 border-t border-gray-700">
-                <Clock className="w-5 h-5  flex-shrink-0 mt-0.5" />
-                <div className="text-gray-300 text-sm">
-                  <p className="font-medium text-white mb-1">{academyData.schedule.workingDays[language]}</p>
-                  {academyData.schedule.shifts.map((shift) => (
-                    <p key={shift.id}>{shift.time}</p>
-                  ))}
-                </div>
-              </li>
+
             </ul>
+
+            {/* Working Hours */}
+            <div className="mt-6 rounded-2xl border border-white/[0.07] bg-white/[0.035] p-4">
+              <div className="mb-3 flex items-center gap-2 text-purple-300">
+                <Clock size={17} />
+                <h5 className="text-sm font-semibold">
+                  {language === 'en' ? 'Working Hours' : 'வேலை நேரம்'}
+                </h5>
+              </div>
+
+              <p className="mb-2 text-sm font-medium text-white">
+                {academyData.schedule.workingDays[language]}
+              </p>
+
+              <div className="space-y-1">
+                {academyData.schedule.shifts.map((shift) => (
+                  <p
+                    key={shift.id}
+                    className="text-xs leading-5 text-slate-400"
+                  >
+                    {shift.time}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ================= DEVELOPER CREDIT ================= */}
+        <div className="border-t border-white/[0.08] py-8">
+          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+
+            <div className="flex flex-col items-center gap-2 md:items-start">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-slate-500">
+                Developed With Creativity By
+              </p>
+
+              <a
+                href="https://genzuv.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit GENZUV website"
+                className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 transition duration-300 hover:border-green-400/30 hover:bg-white/[0.07] hover:shadow-lg hover:shadow-green-900/10"
+              >
+                <div className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-green-400/70 bg-black p-0.5 transition duration-500 group-hover:rotate-6 group-hover:scale-105">
+                  <Image
+                    src={genz_uv_f_l}
+                    alt="GENZUV logo"
+                    fill
+                    sizes="44px"
+                    className="rounded-full object-cover"
+                  />
+                </div>
+
+                <div className="flex items-center text-2xl font-extrabold tracking-tight text-white">
+                  <span>GEN</span>
+                  <span className="text-green-400 transition duration-300 group-hover:rotate-12">
+                    Z
+                  </span>
+                  <span>UV</span>
+                </div>
+
+                <ArrowUpRight
+                  size={16}
+                  className="text-slate-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-green-400"
+                />
+              </a>
+            </div>
+
+            <div className="flex flex-col items-center gap-2 text-center md:items-end md:text-right">
+              <p className="text-sm text-slate-400">
+                {t.footer.copyright}
+              </p>
+
+              <p className="text-sm font-semibold text-transparent bg-gradient-to-r from-purple-300 to-indigo-300 bg-clip-text">
+                {t.footer.tagline}
+              </p>
+            </div>
           </div>
         </div>
 
-        
-        {/* Copyright */}
-        <div className="mt-12 p-4 border-t border-gray-700 ">
-          <div className='flex  flex-col items-center md:items-start justify-center '>
-<p className=' text-xs '>Developed By </p>
-          <div className='flex flex-row items-center justify-center md:justify-normal text-xs  gap-1  p-3 rounded-xl bg-white' data-aos='zoom-in'>
-          <a className='group font-heading  p-1 rounded-full flex gap-2 items-center  hover:scale-104' href='https://genzuv.in/'>
-          <div className='border-2 md:border rounded-full p-1 group-hover:shadow-xl group-hover:p-0 group-hover:m-1 transition-all ease-in-out duration-1000 shadow-green-400  border-green-500'><Image className='h-13 w-13 font-serif font-medium object-cover bg-black border-2 border-green-300 rounded-full' src={genz_uv_f_l} width={300} height={300}  alt=''/></div>
-          <div className='group text-black font-medium font-serif text-2xl flex items-center'><p>GEN</p><p className='text-2xl rotate-15 md:rotate-0 md:group-hover:rotate-20 transition-all ease-in-out duration-2000 text-green-500 font-bold'>Z</p><p>UV</p></div>
-          </a></div>
-          </div>
-          
+        {/* ================= BOTTOM LINE ================= */}
+        <div className="flex flex-col items-center justify-center gap-2 border-t border-white/[0.06] py-5 text-center">
+          <p className="flex items-center gap-1.5 text-xs text-slate-500">
+            Made for learners
+            <Heart size={12} className="fill-purple-400 text-purple-400" />
+            Built for confidence
+          </p>
+
+          <p className="text-[10px] tracking-wider text-slate-600">
+            STYLISH ENGLISH ACADEMY
+          </p>
         </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-gray-400 text-sm text-center md:text-left">
-              {t.footer.copyright}
-            </p>
-            <p className="text-purple-400 text-center text-sm font-medium">
-              {t.footer.tagline}
-            </p>
-          </div>
-        </div>
-
-        
-      
-
-      
+      </div>
     </footer>
   );
 }
