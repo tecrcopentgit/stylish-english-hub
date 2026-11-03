@@ -353,7 +353,7 @@ export default function Footer() {
                 aria-label="Visit GENZUV website"
                 className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 transition duration-300 hover:border-green-400/30 hover:bg-white/[0.07] hover:shadow-lg hover:shadow-green-900/10"
               >
-                <div className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-green-400/70 bg-black p-0.5 transition duration-500 group-hover:rotate-6 group-hover:scale-105">
+                <div className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-purple-400/70 bg-black p-0.5 transition duration-500 group-hover:rotate-6 group-hover:scale-105">
                   <Image
                     src={genz_uv_f_l}
                     alt="GENZUV logo"
@@ -365,7 +365,7 @@ export default function Footer() {
 
                 <div className="flex items-center text-2xl font-extrabold tracking-tight text-white">
                   <span>GEN</span>
-                  <span className="text-green-400 transition duration-300 group-hover:rotate-12">
+                  <span className="text-purple-400 transition duration-300 group-hover:rotate-12">
                     Z
                   </span>
                   <span>UV</span>
@@ -373,7 +373,7 @@ export default function Footer() {
 
                 <ArrowUpRight
                   size={16}
-                  className="text-slate-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-green-400"
+                  className="text-slate-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-purple-400"
                 />
               </a>
             </div>
@@ -395,7 +395,7 @@ export default function Footer() {
           
 
           <p className="text-[10px] tracking-wider text-slate-600">
-            STYLISH ENGLISH ACADEMY
+            STYLISH ENGLISH ACADEMY web by GENZUV 2026
           </p>
         </div>
 
