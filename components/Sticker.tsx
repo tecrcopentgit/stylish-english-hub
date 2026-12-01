@@ -1,6 +1,6 @@
 "use client";
 import { motion, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 type Props = {
   x: MotionValue<number>;
@@ -17,6 +17,11 @@ type Props = {
 /** A sticker that is thrown in on load, floats, follows the pointer, and can be dragged. */
 export default function Sticker({ x, y, depth, from, delay = 0, idle = "bob", className, children }: Props) {
   const still = useReducedMotion();
+  // The server cannot know the visitor's motion setting, so dragging is switched on
+  // only after the page has loaded. This keeps server and browser HTML identical.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const canDrag = ready && !still;
   const px = useSpring(useTransform(x, (v) => (still ? 0 : v * depth)), { stiffness: 60, damping: 14 });
   const py = useSpring(useTransform(y, (v) => (still ? 0 : v * depth)), { stiffness: 60, damping: 14 });
 
@@ -28,7 +33,7 @@ export default function Sticker({ x, y, depth, from, delay = 0, idle = "bob", cl
         transition={{ type: "spring", stiffness: 70, damping: 11, mass: 1.1, delay }}
       >
         <motion.div
-          drag={!still}
+          drag={canDrag}
           dragSnapToOrigin
           dragElastic={0.5}
           dragTransition={{ bounceStiffness: 260, bounceDamping: 12 }}

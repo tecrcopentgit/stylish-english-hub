@@ -1,4 +1,9 @@
 "use client";
+
+
+import logo from "../assets/stylish_english_hub.jpeg";
+
+
 /* eslint-disable @next/next/no-img-element */
 import { MotionConfig, motion } from "motion/react";
 import { leaders, programs, reasons, site, teachers, ui, waLink } from "@/lib/content";
@@ -12,6 +17,7 @@ import Structure from "./Structure";
 import Tilt from "./Tilt";
 
 import Image from "next/image";
+import Social from "./Social";
 
 type Photos = Record<string, string>;
 const accents = ["#f2b34c", "#8fc6d0", "#f29a94", "#a9cb7c"];
@@ -75,9 +81,17 @@ function Content({ photos }: { photos: Photos }) {
               {programs.map((p, i) => (
                 <div key={p.title.en} className="col-12 col-sm-6 col-lg-3">
                   <Tilt className="sheet h-full overflow-hidden">
-                    <div className="flex h-28 items-center justify-center" style={{ background: accents[i % 4] }}>
-                      <Icon name={p.icon} className="w-16" />
-                    </div>
+                    <div
+  className="flex h-50 items-center justify-center overflow-hidden"
+  style={{ background: accents[i % 4] }}
+>
+  <Image
+    src={p.icon}
+    alt=""
+    className=" rounded-xl object-cover shadow-sm"
+  />
+</div>
+
                     <div className="p-4">
                       <h3>{tr(p.title)}</h3>
                       <p className="m-0">{tr(p.text)}</p>
@@ -118,31 +132,10 @@ function Content({ photos }: { photos: Photos }) {
           </div>
         </section>
 
-        <section id="teachers" className="py-24">
-          <div className="container">
-            <h2 className="mb-10">{tr(ui.teachersTitle)}</h2>
-            <div className="row g-4">
-              {teachers.map((m, i) => (
-                <div key={m.name} className="col-12 col-sm-6 col-lg-3">
-                  <Tilt className="sheet h-full overflow-hidden">
-                    <Avatar src={photos[m.photo]} name={m.name} i={i + 1} className="h-56 w-full" />
-                    <div className="p-4">
-                      <h3>{m.name}</h3>
-                      {m.qualification && <p className="m-0 text-sm">{tr(ui.qualification)}: {m.qualification}</p>}
-                      {m.experience && <p className="m-0 text-sm">{tr(ui.experience)}: {tr(m.experience)}</p>}
-                      <p className="my-3">{tr(m.bio)}</p>
-                      <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-                        {m.subjects.map((s) => <li key={s} className="rounded-full bg-paper px-3 py-0.5 text-sm" lang="en">{s}</li>)}
-                      </ul>
-                    </div>
-                  </Tilt>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+       
 
         <div className="bg-sheet"><Gallery photos={photos} /></div>
+        <Social/>
 
         <section id="contact" className="py-24">
           <div className="container">
@@ -171,14 +164,108 @@ function Content({ photos }: { photos: Photos }) {
         </section>
       </main>
 
-      <footer className="bg-ink pb-24 pt-14 text-center text-white">
-        <div className="container">
-          <img src="/stickers/star.png" alt="" width={48} height={49} className="twinkle mx-auto h-auto w-12" />
-          <p className="mt-3 font-display text-3xl font-extrabold">{tr(ui.motto)}</p>
-          {site.staffLogin && <p><a href={site.staffLogin} className="underline">{tr(ui.staff)}</a></p>}
-          <p className="m-0 text-sm text-white/75">© 2026 Stylish English Academy. All rights reserved.<br />Website by <a href={site.developer} className="underline" target="_blank" rel="noopener noreferrer">GENZUV</a></p>
+     
+
+<footer className="bg-ink pb-24 pt-14 text-white">
+  <div className="container">
+    {/* Banner Card matching your design */}
+    <div className="mx-auto mb-12 flex max-w-5xl flex-col items-center justify-between gap-6 rounded-3xl border-2 border-[#facc15] bg-[#0a1931] p-6 shadow-2xl md:flex-row md:rounded-full md:px-8 md:py-5">
+      
+      {/* Left: Circular Logo Emblem */}
+      <div className="shrink-0">
+        <div className="h-24 w-24 overflow-hidden rounded-full border-4 border-[#facc15] bg-white shadow-lg md:h-28 md:w-28">
+          <Image
+            src={logo}
+            alt="Stylish English Knowledge Hub Logo"
+            className="h-full w-full object-cover"
+          />
         </div>
-      </footer>
+      </div>
+
+      {/* Center: Main Title, Tagline & Location */}
+      <div className="flex-1 text-center">
+        <div className="rounded-2xl bg-white px-5 py-3 text-[#0a1931] shadow-inner">
+          <h3 className="m-0 font-display text-2xl font-extrabold tracking-tight text-[#0a1931] sm:text-3xl md:text-4xl">
+            Stylish English
+          </h3>
+          <span className="mt-1 inline-block rounded-full bg-[#facc15] px-4 py-0.5 text-xs font-extrabold tracking-[0.2em] text-[#0a1931] sm:text-sm">
+            KNOWLEDGE HUB
+          </span>
+          <p className="mt-1.5 mb-0 text-xs font-bold text-[#0a1931] sm:text-sm">
+            Speak <span className="text-red-600">•</span> Learn{" "}
+            <span className="text-amber-500">•</span> Improve{" "}
+            <span className="text-blue-600">•</span> Lead
+          </p>
+        </div>
+
+        <p className="mt-3 mb-0 flex items-center justify-center gap-1.5 text-xs font-medium text-white sm:text-sm">
+          <span className="text-[#facc15]" aria-hidden="true">📍</span>
+          <span>
+            T.M.J. Nursery &amp; Primary School,{" "}
+            <span className="font-bold text-[#facc15]">Melapalayam</span> | Tirunelveli
+          </span>
+        </p>
+      </div>
+
+      {/* Right: Enquiries Callout Pill */}
+      <div className="w-full shrink-0 rounded-2xl border-2 border-[#facc15] bg-[#102547] px-6 py-4 text-center md:w-auto">
+        <span className="inline-block rounded-full bg-[#facc15] px-4 py-0.5 text-xs font-extrabold text-[#0a1931]">
+          For Enquiries:
+        </span>
+        <div className="mt-2 flex flex-col gap-1 font-display text-lg font-extrabold tracking-wide text-white">
+          <a
+            href="tel:+919566180862"
+            className="transition hover:text-[#facc15]"
+          >
+            95661 80862
+          </a>
+          <div className="mx-auto h-px w-full bg-white/25" />
+          <a
+            href="tel:+919361574288"
+            className="transition hover:text-[#facc15]"
+          >
+            93615 74288
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {/* Bottom Motto, Staff Link & Copyright */}
+    <div className="text-center">
+      <img
+        src="/stickers/star.png"
+        alt=""
+        width={48}
+        height={49}
+        className="twinkle mx-auto h-auto w-12"
+      />
+      <p className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">
+        {tr(ui.motto)}
+      </p>
+      {site.staffLogin && (
+        <p>
+          <a href={site.staffLogin} className="underline">
+            {tr(ui.staff)}
+          </a>
+        </p>
+      )}
+      <p className="m-0 text-sm text-white/75">
+        © 2026 Stylish English Academy. All rights reserved.
+        <br />
+        Website by{" "}
+        <a
+          href={site.developer}
+          className="underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GENZUV
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
 
       <motion.a
         href={waLink("Hello Stylish English Academy.")}

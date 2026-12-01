@@ -5,6 +5,18 @@ const t = (en: string, ta: string): T => ({ en, ta });
 import mr_kaja_photo from '@/assets/kaja_sir.png';
 import mr_uvaiz_photo from '@/assets/uvaish_english.png'
 
+import academicTuitionImg from "../assets/academy.jpg";          // 9th image: Cheering students in classroom
+import spokenEnglishImg from "../assets/english.jpg";       // 1st image: English doodle circle
+import communicationImg from "../assets/communication.jpg";       // 8th image: Young man holding microphone
+import homeworkSupportImg from "../assets/home_work.jpg";     // 2nd image: Student with laptop & "Homework Completed!"
+import readingPracticeImg from "../assets/reading.jpg";        // 6th image: Boy reading a book
+import publicSpeakingImg from "../assets/public_speaking.jpg";        // 5th image: Boy speaking at podium
+import handwritingImg from "../assets/hand_writing.jpg";            // Replace with your handwriting image filename
+import personalityDevImg from "../assets/personality.jpg";      // 4th image: Wooden arrows hitting red target
+import group_discussion from '../assets/gd.jpg';
+
+
+
 /** Edit contact details and links here. */
 export const site = {
   name: "Stylish English Academy",
@@ -28,7 +40,7 @@ export const nav = [
   { id: "programs", label: t("Programs", "பாடத்திட்டங்கள்") },
   { id: "structure", label: t("Timetable", "நேர அட்டவணை") },
   { id: "leadership", label: t("Leadership", "தலைமை") },
-  { id: "teachers", label: t("Teachers", "ஆசிரியர்கள்") },
+  { id: "social_media", label: t("Social Media", "சமூக ஊடகம் ") },
   { id: "gallery", label: t("Gallery", "படத்தொகுப்பு") },
   { id: "contact", label: t("Contact", "தொடர்பு") },
 ];
@@ -107,16 +119,75 @@ export const reasons: T[] = [
   t("Personality development", "ஆளுமை வளர்ச்சி"),
 ];
 
+
+
 export const programs = [
-  { icon: "book", title: t("Academic tuition", "பள்ளிப் பாடப் பயிற்சி"), text: t("Structured support that helps students understand lessons and improve their academic performance.", "பாடங்களைப் புரிந்து படித்து, தேர்ச்சியை உயர்த்த உதவும் முறையான பயிற்சி.") },
-  { icon: "speech", title: t("Spoken English training", "ஆங்கிலப் பேச்சுப் பயிற்சி"), text: t("Speaking activities that improve fluency, grammar, vocabulary, pronunciation and confidence.", "சரளம், இலக்கணம், சொல்வளம், உச்சரிப்பு, தன்னம்பிக்கையை வளர்க்கும் பயிற்சிகள்.") },
-  { icon: "chat", title: t("Communication skills", "தொடர்புத் திறன்"), text: t("Interactive activities that help students express their ideas clearly and confidently.", "கருத்துகளைத் தெளிவாகவும் தைரியமாகவும் சொல்ல உதவும் செயல்பாடுகள்.") },
-  { icon: "pencil", title: t("Homework support", "வீட்டுப்பாட உதவி"), text: t("Guided help to finish homework and understand challenging lessons.", "வீட்டுப்பாடம் முடிக்கவும் கடினமான பாடங்களைப் புரிந்துகொள்ளவும் வழிகாட்டுதல்.") },
-  { icon: "glasses", title: t("Reading practice", "வாசிப்புப் பயிற்சி"), text: t("Regular reading that improves pronunciation, vocabulary, comprehension and fluency.", "உச்சரிப்பு, சொல்வளம், புரிதல், சரளத்தை வளர்க்கும் தொடர் வாசிப்பு.") },
-  { icon: "mic", title: t("Public speaking", "மேடைப் பேச்சு"), text: t("Chances to speak that build stage presence, presentation skills and confidence.", "மேடைத் துணிவு, விளக்கக்காட்சித் திறன், தன்னம்பிக்கையை வளர்க்கும் வாய்ப்புகள்.") },
-  { icon: "pen", title: t("Handwriting development", "கையெழுத்துப் பயிற்சி"), text: t("Regular guidance for neat, clear handwriting in Tamil and English.", "தமிழிலும் ஆங்கிலத்திலும் அழகான, தெளிவான கையெழுத்துக்கான பயிற்சி.") },
-  { icon: "star", title: t("Personality development", "ஆளுமை வளர்ச்சி"), text: t("Activities that build confidence, discipline, leadership and positive thinking.", "தன்னம்பிக்கை, ஒழுக்கம், தலைமைப் பண்பு, நேர்மறைச் சிந்தனையை வளர்க்கும் செயல்பாடுகள்.") },
+  {
+    icon: academicTuitionImg,
+    title: t("Academic tuition", "பள்ளிப் பாடப் பயிற்சி"),
+    text: t(
+      "Structured support that helps students understand lessons and improve their academic performance.",
+      "பாடங்களைப் புரிந்து படித்து, தேர்ச்சியை உயர்த்த உதவும் முறையான பயிற்சி."
+    ),
+  },
+  {
+    icon: spokenEnglishImg,
+    title: t("Spoken English training", "ஆங்கிலப் பேச்சுப் பயிற்சி"),
+    text: t(
+      "Speaking activities that improve fluency, grammar, vocabulary, pronunciation and confidence.",
+      "சரளம், இலக்கணம், சொல்வளம், உச்சரிப்பு, தன்னம்பிக்கையை வளர்க்கும் பயிற்சிகள்."
+    ),
+  },
+  {
+    icon: communicationImg,
+    title: t("Communication skills", "தொடர்புத் திறன்"),
+    text: t(
+      "Interactive activities that help students express their ideas clearly and confidently.",
+      "கருத்துகளைத் தெளிவாகவும் தைரியமாகவும் சொல்ல உதவும் செயல்பாடுகள்."
+    ),
+  },
+  {
+    icon: homeworkSupportImg,
+    title: t("Homework support", "வீட்டுப்பாட உதவி"),
+    text: t(
+      "Guided help to finish homework and understand challenging lessons.",
+      "வீட்டுப்பாடம் முடிக்கவும் கடினமான பாடங்களைப் புரிந்துகொள்ளவும் வழிகாட்டுதல்."
+    ),
+  },
+  {
+    icon: readingPracticeImg,
+    title: t("Reading practice", "வாசிப்புப் பயிற்சி"),
+    text: t(
+      "Regular reading that improves pronunciation, vocabulary, comprehension and fluency.",
+      "உச்சரிப்பு, சொல்வளம், புரிதல், சரளத்தை வளர்க்கும் தொடர் வாசிப்பு."
+    ),
+  },
+  {
+    icon: publicSpeakingImg,
+    title: t("Public speaking", "மேடைப் பேச்சு"),
+    text: t(
+      "Chances to speak that build stage presence, presentation skills and confidence.",
+      "மேடைத் துணிவு, விளக்கக்காட்சித் திறன், தன்னம்பிக்கையை வளர்க்கும் வாய்ப்புகள்."
+    ),
+  },
+  {
+    icon: handwritingImg,
+    title: t("Handwriting development", "கையெழுத்துப் பயிற்சி"),
+    text: t(
+      "Regular guidance for neat, clear handwriting in Tamil and English.",
+      "தமிழிலும் ஆங்கிலத்திலும் அழகான, தெளிவான கையெழுத்துக்கான பயிற்சி."
+    ),
+  },
+  {
+    icon: personalityDevImg,
+    title: t("Personality development", "ஆளுமை வளர்ச்சி"),
+    text: t(
+      "Activities that build confidence, discipline, leadership and positive thinking.",
+      "தன்னம்பிக்கை, ஒழுக்கம், தலைமைப் பண்பு, நேர்மறைச் சிந்தனையை வளர்க்கும் செயல்பாடுகள்."
+    ),
+  },
 ];
+
 
 export const weekdayBlocks = [
   { minutes: 20, color: "#f2b34c", title: t("Spoken English practice", "ஆங்கிலப் பேச்சுப் பயிற்சி") },
@@ -173,14 +244,14 @@ export const galleryFilters = [
 ];
 
 export const gallery = [
-  { photo: "classroom", cat: "classroom", icon: "book", title: t("Classroom learning", "வகுப்பறைக் கற்றல்") },
-  { photo: "spoken", cat: "spoken", icon: "speech", title: t("Spoken English practice", "ஆங்கிலப் பேச்சுப் பயிற்சி") },
-  { photo: "reading", cat: "reading", icon: "glasses", title: t("Reading activity", "வாசிப்புச் செயல்பாடு") },
-  { photo: "speaking", cat: "speaking", icon: "mic", title: t("Public speaking session", "மேடைப் பேச்சு அமர்வு") },
-  { photo: "presentation", cat: "presentation", icon: "chat", title: t("Student presentation", "மாணவர் விளக்கக்காட்சி") },
-  { photo: "event", cat: "events", icon: "star", title: t("Academy event", "அகாடமி நிகழ்வு") },
-  { photo: "handwriting", cat: "classroom", icon: "pen", title: t("Handwriting practice", "கையெழுத்துப் பயிற்சி") },
-  { photo: "discussion", cat: "group", icon: "chat", title: t("Group discussion", "குழு விவாதம்") },
+  { photo: "classroom", image: academicTuitionImg.src, cat: "classroom", icon: "book", title: t("Classroom learning", "வகுப்பறைக் கற்றல்") },
+  { photo: "spoken", image: spokenEnglishImg.src, cat: "spoken", icon: "speech", title: t("Spoken English practice", "ஆங்கிலப் பேச்சுப் பயிற்சி") },
+  { photo: "reading", image: readingPracticeImg.src, cat: "reading", icon: "glasses", title: t("Reading activity", "வாசிப்புச் செயல்பாடு") },
+  { photo: "speaking", image: publicSpeakingImg.src, cat: "speaking", icon: "mic", title: t("Public speaking session", "மேடைப் பேச்சு அமர்வு") },
+  { photo: "presentation", image: communicationImg.src, cat: "presentation", icon: "chat", title: t("Student presentation", "மாணவர் விளக்கக்காட்சி") },
+  { photo: "event", image: personalityDevImg.src, cat: "events", icon: "star", title: t("Academy event", "அகாடமி நிகழ்வு") },
+  { photo: "handwriting", image: handwritingImg.src, cat: "classroom", icon: "pen", title: t("Handwriting practice", "கையெழுத்துப் பயிற்சி") },
+  { photo: "discussion", image: group_discussion.src, cat: "group", icon: "chat", title: t("Group discussion", "குழு விவாதம்") },
 ];
 
 export const grades = ["LKG", "UKG", ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)];
